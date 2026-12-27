@@ -149,7 +149,7 @@ double Statistics::GetQ1(size_t handle) {
 double Statistics::GetQ1(std::string const& tag) { return GetQ1(GetHandle(tag)); }
 double Statistics::GetQ3(size_t handle) {
   std::lock_guard<std::mutex> lock(Instance().mutex_);
-  return Instance().stats_collectors_[handle].Q1();
+  return Instance().stats_collectors_[handle].Q3();
 }
 double Statistics::GetQ3(std::string const& tag) { return GetQ3(GetHandle(tag)); }
 double Statistics::GetHz(size_t handle) {
